@@ -1,5 +1,7 @@
 # Conectados com Consciência
 
+### 🌐 [Acessar o site](https://maisareis.github.io/conectados-com-consciencia/)
+
 Campanha de conscientização em segurança digital, com edições mensais pensadas para o dia a dia, no trabalho e em casa. Aqui está o material que produzi: boletins, infográficos, quadrinho, um plano de um mês de campanha e um estudo de caso real.
 
 > **Sobre este repositório:** a campanha foi planejada para uma empresa, mas não chegou a ser lançada. Em vez de deixar o material parado, organizei tudo aqui como portfólio e como arquivo, para que qualquer pessoa possa reaproveitar.
@@ -69,7 +71,7 @@ Uma conta pessoal comprometida, uma senha reaproveitada e um MFA contornado fora
 
 ## Site
 
-O repositório tem um site estático (`index.html` e `posts/`) com uma página por edição. Para publicar no GitHub Pages: em **Settings → Pages**, escolha a branch `main` e a pasta `/ (root)`. O endereço fica `https://maisareis.github.io/<nome-do-repositório>/`.
+O site é publicado pelo GitHub Pages em **<https://maisareis.github.io/conectados-com-consciencia/>** (branch `main`, pasta `/ (root)`). Cada edição tem uma página em `posts/`.
 
 Os textos das edições ficam em `fonte/` e o `build.py` gera as páginas (`python3 build.py`, só precisa de Python). Para mudar um texto, edite o arquivo em `fonte/` e rode o script de novo.
 

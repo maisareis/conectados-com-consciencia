@@ -2,6 +2,7 @@
 import re, json, html, pathlib
 R = pathlib.Path(__file__).parent
 SITE = "Conectados com Consciência"
+BASE = "https://maisareis.github.io/conectados-com-consciencia/"  # endereço do GitHub Pages
 D = json.loads((R/"fonte/edicoes.json").read_text(encoding="utf8")); E, X = D["edicoes"], D["extras"]
 COR = ["#1e88e5", "#f5a300", "#f4511e", "#8e24aa", "#2e9e5b"]
 SEC = {"dica": ("💡", "Dica rápida"), "sabia": ("🤯", "Você sabia?"), "desafio": ("🧠", "Desafio rápido"), "link": ("🔗", "Link útil"), "frase": ("💬", "Frase do mês"), "verif": ("⚠️", "Verificação rápida")}
@@ -46,7 +47,7 @@ def block(k, c):
                 j = c.index(p); c = c[:j] + "<details><summary>Ver resposta</summary>" + c[j:] + "</details>"; break
     ic, lb = SEC[k]
     return f'<section class="blk k-{k}"><h2>{ic} {lb}</h2>{c}</section>'
-HEAD = lambda t, d, p: f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(t)}</title><meta name="description" content="{html.escape(d)}"><link rel="stylesheet" href="{p}assets/style.css"></head><body><a class="skip" href="#c">Ir para o conteúdo</a>'
+HEAD = lambda t, d, p: f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(t)}</title><meta name="description" content="{html.escape(d)}"><meta property="og:type" content="website"><meta property="og:site_name" content="{SITE}"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="{html.escape(t)}"><meta property="og:description" content="{html.escape(d)}"><meta property="og:image" content="{BASE}assets/og.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🛡️%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="{p}assets/style.css"></head><body><a class="skip" href="#c">Ir para o conteúdo</a>'
 TOP = lambda p: f'<header class="top"><div class="w"><a href="{p}index.html"><b>🛡️ {SITE}</b></a><nav aria-label="Principal"><a href="{p}index.html#edicoes">Edições</a><a href="{p}index.html#especiais">Especiais</a><a href="{p}index.html#caso">Caso Cisco</a><a href="{p}index.html#material">Material</a><a href="{p}index.html#sobre">Sobre</a></nav></div></header>'
 FOOT = '<footer><div class="w">Por Maisa Reis Araujo · <a href="https://github.com/maisareis">GitHub</a> · Licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a><br>Conteúdo educativo, simplificado de propósito. Confira as fontes indicadas em cada edição.</div></footer></body></html>'
 info = {}
